@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trash Panda vs. The Legged Tide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="topbar">
+        <div class="time" id="timeDisplay">00:00</div>
+        <div class="killcount">
+          <span class="ico">☠</span><span id="killDisplay">0</span>
+        </div>
+        <div class="level">
+          <span class="lbl">LV</span><span id="levelDisplay">1</span>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bar hp"><div class="fill" id="hpFill"></div><span id="hpText"></span></div>
+        <div class="bar xp"><div class="fill" id="xpFill"></div></div>
+      </div>
+      <div class="weapons" id="weaponList"></div>
+      <div class="hint" id="hint">WASD / Arrow keys to move &middot; weapons fire automatically</div>
+    </div>
+
+    <div id="menu" class="overlay">
+      <div class="panel">
+        <h1>Trash Panda<br><span class="sub">vs. The Legged Tide</span></h1>
+        <p class="flavor">A horde of unsettlingly cute fish has sprouted legs and is closing in.<br>You are a small raccoon with a big attitude. Survive.</p>
+        <div class="ctrls">
+          <div><kbd>WASD</kbd> / <kbd>Arrows</kbd> — move</div>
+          <div><kbd>P</kbd> / <kbd>Esc</kbd> — pause</div>
+          <div><kbd>1</kbd>–<kbd>3</kbd> — pick upgrades</div>
+        </div>
+        <button id="startBtn" class="big-btn">Begin the Rummage</button>
+      </div>
+    </div>
+
+    <div id="levelup" class="overlay hidden">
+      <div class="panel level-panel">
+        <div class="lvtitle">LEVEL UP!</div>
+        <div class="lvsub">Choose your snack-fueled blessing</div>
+        <div id="choices" class="choices"></div>
+      </div>
+    </div>
+
+    <div id="pause" class="overlay hidden">
+      <div class="panel">
+        <h2>Paused</h2>
+        <p>Take a breath. The fish will wait. (Probably.)</p>
+        <button id="resumeBtn" class="big-btn">Resume</button>
+        <button id="quitBtn" class="ghost-btn">Give Up</button>
+      </div>
+    </div>
+
+    <div id="gameover" class="overlay hidden">
+      <div class="panel over-panel">
+        <h2 id="overTitle">Devoured by Something Squelchy</h2>
+        <div class="stats">
+          <div><span>Survived</span><b id="overTime">00:00</b></div>
+          <div><span>Reached</span><b id="overLevel">LV 1</b></div>
+          <div><span>Stomped</span><b id="overKills">0</b></div>
+        </div>
+        <button id="restartBtn" class="big-btn">Try Again</button>
+      </div>
+    </div>
+
+    <div id="banner" class="banner hidden"><span id="bannerText"></span></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
